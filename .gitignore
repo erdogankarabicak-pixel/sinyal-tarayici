@@ -1,0 +1,23 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.ap_
+/app/build/outputs/
+*.dex
+*.class
+bin/
+gen/
+out/
+.kotlin/
+/gradle/dists/
+MEB-Salon-Tarayici-*.apk
+Sinyal-Tarayici-v*.apk
+# Release asset name kept for local publish script:
+# Sinyal-Tarayici.apk is uploaded via gh release, not committed

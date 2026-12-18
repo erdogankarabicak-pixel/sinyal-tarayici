@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sinyal Tarayıcı</string>
+    <string name="tab_wifi">Wi‑Fi</string>
+    <string name="tab_bluetooth">Bluetooth</string>
+    <string name="status_scanning">Otomatik tarama sürüyor — en yakın sinyal üstte</string>
+    <string name="status_wifi_off">Wi‑Fi kapalı. Lütfen Wi‑Fi’yi açın.</string>
+    <string name="status_bt_off">Bluetooth kapalı. Lütfen Bluetooth’u açın.</string>
+    <string name="status_bt_hint">Telefon Bluetooth’ta GÖRÜNÜR / keşfedilebilir olmalı (sadece açık yetmez)</string>
+    <string name="status_bt_scan_fail">Bluetooth tarama başlatılamadı — tekrar deneniyor</string>
+    <string name="empty_wifi">Henüz Wi‑Fi ağı bulunamadı</string>
+    <string name="empty_bt">Bluetooth cihazı yok.\nTelefonda: Ayarlar → Bluetooth → Görünür / Yeni cihazlara görün yapın.\n(Sadece Bluetooth açık olması yetmez.)</string>
+    <string name="label_rssi">Sinyal: %1$d dBm</string>
+    <string name="label_channel">Kanal / frekans: %1$s</string>
+    <string name="label_bssid">BSSID: %1$s</string>
+    <string name="label_address">Adres: %1$s</string>
+    <string name="badge_suspicious">ŞÜPHELİ</string>
+    <string name="badge_strong">GÜÇLÜ SİNYAL</string>
+    <string name="count_wifi">Wi‑Fi: %1$d</string>
+    <string name="count_bt">Bluetooth: %1$d</string>
+    <string name="count_suspicious">Şüpheli: %1$d</string>
+    <string name="hint">Yalnızca cihaz keşfi yapılır. İletişim dinlenmez.</string>
+</resources>

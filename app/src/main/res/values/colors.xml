@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#0B3D2E</color>
+    <color name="primary_dark">#06261D</color>
+    <color name="accent">#C45C26</color>
+    <color name="background">#F3F1EC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#1A1A1A</color>
+    <color name="text_secondary">#5C5C5C</color>
+    <color name="suspicious_bg">#FFE8DE</color>
+    <color name="suspicious_border">#C45C26</color>
+    <color name="ok_bg">#FFFFFF</color>
+    <color name="divider">#D9D4CB</color>
+    <color name="status_scanning">#0B3D2E</color>
+    <color name="status_alert">#9B2C00</color>
+
+    <color name="wifi_header">#0B3D2E</color>
+    <color name="wifi_panel">#E8F5F0</color>
+    <color name="wifi_count">#A8E6CF</color>
+
+    <color name="bt_header">#1565C0</color>
+    <color name="bt_panel">#E3F2FD</color>
+    <color name="bt_count">#90CAF9</color>
+</resources>
