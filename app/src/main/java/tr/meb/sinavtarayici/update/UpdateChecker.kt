@@ -71,9 +71,11 @@ class UpdateChecker(
     }
 
     private fun fetchVersionJson(): JSONObject? {
+        val bust = System.currentTimeMillis()
+        // GitHub raw önce (jsDelivr cache gecikmeli kalabiliyor)
         val urls = listOf(
-            UPDATE_CHECK_URL_JSDELIVR,
-            UPDATE_CHECK_URL_GITHUB
+            "$UPDATE_CHECK_URL_GITHUB?t=$bust",
+            "$UPDATE_CHECK_URL_JSDELIVR?t=$bust"
         )
         for (url in urls) {
             try {

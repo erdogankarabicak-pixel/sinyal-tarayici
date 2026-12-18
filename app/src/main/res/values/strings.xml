@@ -3,7 +3,7 @@
     <string name="app_name">Sinyal Tarayıcı</string>
     <string name="tab_wifi">Wi‑Fi</string>
     <string name="tab_bluetooth">Bluetooth</string>
-    <string name="status_scanning">Otomatik tarama sürüyor — en yakın sinyal üstte</string>
+    <string name="status_scanning">GÜNCELLEME TESTİ OK — otomatik tarama sürüyor</string>
     <string name="status_wifi_off">Wi‑Fi kapalı. Lütfen Wi‑Fi’yi açın.</string>
     <string name="status_bt_off">Bluetooth kapalı. Lütfen Bluetooth’u açın.</string>
     <string name="status_bt_hint">Telefon Bluetooth’ta GÖRÜNÜR / keşfedilebilir olmalı (sadece açık yetmez)</string>
