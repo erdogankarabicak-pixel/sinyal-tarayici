@@ -23,6 +23,18 @@ $apkOut = "Sinyal-Tarayici-v$versionName.apk"
 Copy-Item $apkBuilt $apkOut -Force
 Copy-Item $apkBuilt "Sinyal-Tarayici.apk" -Force
 
+# Eski sürüm APK'larını PC'den sil — sadece güncel kalsın
+Get-ChildItem -File -Filter "Sinyal-Tarayici-v*.apk" | Where-Object {
+    $_.Name -ne $apkOut
+} | ForEach-Object {
+    Write-Host "Eski APK siliniyor: $($_.Name)"
+    Remove-Item $_.FullName -Force
+}
+Get-ChildItem -File -Filter "MEB-*.apk" -ErrorAction SilentlyContinue | ForEach-Object {
+    Write-Host "Eski APK siliniyor: $($_.Name)"
+    Remove-Item $_.FullName -Force
+}
+
 $apkUrl = "https://github.com/erdogankarabicak-pixel/sinyal-tarayici/releases/download/$tag/Sinyal-Tarayici.apk"
 $json = @"
 {
@@ -43,5 +55,5 @@ gh release delete $tag -y 2>$null
 gh release create $tag "Sinyal-Tarayici.apk#Sinyal-Tarayici.apk" --title "Sinyal Tarayıcı $versionName" --notes "Otomatik güncelleme sürümü $versionName"
 
 Write-Host ""
-Write-Host "Yayınlandı. Tabletler internet varken uygulamayı açınca güncellemeyi görecek."
-Write-Host "version.json: https://raw.githubusercontent.com/erdogankarabicak-pixel/sinyal-tarayici/main/updates/version.json"
+Write-Host "Yayınlandı. PC'de kalan APK: $apkOut + Sinyal-Tarayici.apk"
+Write-Host "Tabletler internet varken uygulamayı açınca güncellemeyi görecek."
