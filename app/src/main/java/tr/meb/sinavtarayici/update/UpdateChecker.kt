@@ -16,6 +16,7 @@ import java.io.FileOutputStream
 class UpdateChecker(
     private val context: Context,
     private val currentVersionCode: Int,
+    private val currentVersionName: String,
     private val onStatus: (String) -> Unit
 ) {
     private val handler = Handler(Looper.getMainLooper())
@@ -39,7 +40,7 @@ class UpdateChecker(
 
                 if (remoteCode <= currentVersionCode || apkUrl.isBlank()) {
                     handler.post {
-                        onStatus("Sürüm güncel (v$currentVersionCode). Otomatik tarama sürüyor.")
+                        onStatus("Sürüm güncel: $currentVersionName — otomatik tarama sürüyor")
                     }
                     return@Thread
                 }
@@ -139,12 +140,14 @@ class UpdateChecker(
             installApk(apkFile)
             return
         }
+        // Diyaloğu göster ve kurulum ekranını da hemen aç (unutulmasın)
         AlertDialog.Builder(activity)
-            .setTitle("Yeni sürüm hazır")
-            .setMessage("Sürüm $versionName\n\n$message\n\nKurulum ekranı açılacak.\nBir kez KUR’a basın.")
+            .setTitle("Yeni sürüm $versionName")
+            .setMessage("$message\n\nKurulum ekranı açıldı.\nEski uygulama kapanırsa tekrar açın.\nBir kez KUR / YÜKLE’ye basın.")
             .setCancelable(false)
-            .setPositiveButton("Kur") { _, _ -> installApk(apkFile) }
+            .setPositiveButton("Tamam") { _, _ -> installApk(apkFile) }
             .show()
+        installApk(apkFile)
     }
 
     private fun installApk(apkFile: File) {

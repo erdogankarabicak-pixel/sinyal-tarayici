@@ -26,6 +26,14 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/textVersion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="#A8D5C5"
+            android:textSize="12sp" />
+
+        <TextView
             android:id="@+id/textStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

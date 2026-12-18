@@ -18,8 +18,9 @@
     <string name="badge_strong">GÜÇLÜ SİNYAL</string>
     <string name="count_wifi">Wi‑Fi: %1$d</string>
     <string name="count_bt">Bluetooth: %1$d</string>
-    <string name="count_wifi_short">(%1$d)</string>
-    <string name="count_bt_short">(%1$d)</string>
+    <string name="count_wifi_short">· %1$d adet</string>
+    <string name="count_bt_short">· %1$d adet</string>
+    <string name="version_label">Sürüm %1$s</string>
     <string name="count_suspicious">Şüpheli: %1$d</string>
     <string name="hint">Yalnızca cihaz keşfi yapılır. İletişim dinlenmez.</string>
 </resources>

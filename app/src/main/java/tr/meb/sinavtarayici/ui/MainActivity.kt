@@ -20,6 +20,7 @@ import tr.meb.sinavtarayici.update.UpdateChecker
 
 class MainActivity : AppCompatActivity() {
     private lateinit var textStatus: TextView
+    private lateinit var textVersion: TextView
     private lateinit var textWifiCount: TextView
     private lateinit var textBtCount: TextView
     private lateinit var textSuspiciousCount: TextView
@@ -54,6 +55,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         textStatus = findViewById(R.id.textStatus)
+        textVersion = findViewById(R.id.textVersion)
         textWifiCount = findViewById(R.id.textWifiCount)
         textBtCount = findViewById(R.id.textBtCount)
         textSuspiciousCount = findViewById(R.id.textSuspiciousCount)
@@ -103,6 +105,7 @@ class MainActivity : AppCompatActivity() {
         textBtCount.text = getString(R.string.count_bt_short, 0)
         textSuspiciousCount.text = getString(R.string.count_suspicious, 0)
         textStatus.text = getString(R.string.status_scanning)
+        textVersion.text = getString(R.string.version_label, installedVersionName())
 
         checkForUpdates()
     }
@@ -117,16 +120,29 @@ class MainActivity : AppCompatActivity() {
         super.onPause()
     }
 
-    private fun checkForUpdates() {
-        val versionCode = try {
+    private fun installedVersionName(): String {
+        return try {
+            @Suppress("DEPRECATION")
+            packageManager.getPackageInfo(packageName, 0).versionName ?: "?"
+        } catch (_: PackageManager.NameNotFoundException) {
+            "?"
+        }
+    }
+
+    private fun installedVersionCode(): Int {
+        return try {
             @Suppress("DEPRECATION")
             packageManager.getPackageInfo(packageName, 0).versionCode
         } catch (_: PackageManager.NameNotFoundException) {
             0
         }
+    }
+
+    private fun checkForUpdates() {
         UpdateChecker(
             context = this,
-            currentVersionCode = versionCode,
+            currentVersionCode = installedVersionCode(),
+            currentVersionName = installedVersionName(),
             onStatus = { message ->
                 // Güncelleme mesajını bir süre üstte tut; sonra taramaya dön
                 updateStatusLocked = true
@@ -134,7 +150,8 @@ class MainActivity : AppCompatActivity() {
                 textStatus.text = message
                 if (message.contains("güncel", ignoreCase = true) ||
                     message.contains("hatası", ignoreCase = true) ||
-                    message.contains("başarısız", ignoreCase = true)
+                    message.contains("başarısız", ignoreCase = true) ||
+                    message.contains("indirilemedi", ignoreCase = true)
                 ) {
                     handler.postDelayed({
                         updateStatusLocked = false
