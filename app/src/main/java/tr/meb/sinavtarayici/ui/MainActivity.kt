@@ -99,8 +99,8 @@ class MainActivity : AppCompatActivity() {
             }
         )
 
-        textWifiCount.text = getString(R.string.count_wifi, 0)
-        textBtCount.text = getString(R.string.count_bt, 0)
+        textWifiCount.text = getString(R.string.count_wifi_short, 0)
+        textBtCount.text = getString(R.string.count_bt_short, 0)
         textSuspiciousCount.text = getString(R.string.count_suspicious, 0)
         textStatus.text = getString(R.string.status_scanning)
 
@@ -163,8 +163,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun refreshCounts() {
-        textWifiCount.text = getString(R.string.count_wifi, wifiDevices.size)
-        textBtCount.text = getString(R.string.count_bt, btDevices.size)
+        textWifiCount.text = getString(R.string.count_wifi_short, wifiDevices.size)
+        textBtCount.text = getString(R.string.count_bt_short, btDevices.size)
         val suspicious = wifiDevices.count { it.suspicious } + btDevices.count { it.suspicious }
         textSuspiciousCount.text = getString(R.string.count_suspicious, suspicious)
         if (updateStatusLocked) {

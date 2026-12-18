@@ -11,8 +11,8 @@ android {
         applicationId = "tr.meb.sinavtarayici"
         minSdk = 19
         targetSdk = 22
-        versionCode = 8
-        versionName = "1.0.7"
+        versionCode = 9
+        versionName = "1.0.8"
         multiDexEnabled = true
     }
 
