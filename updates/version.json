@@ -1,6 +1,6 @@
 {
-  "versionCode": 7,
-  "versionName": "1.0.6",
-  "apkUrl": "https://github.com/erdogankarabicak-pixel/sinyal-tarayici/releases/download/v1.0.6/Sinyal-Tarayici.apk",
-  "message": "Başlık ortalandı"
+  "versionCode": 8,
+  "versionName": "1.0.7",
+  "apkUrl": "https://github.com/erdogankarabicak-pixel/sinyal-tarayici/releases/download/v1.0.7/Sinyal-Tarayici.apk",
+  "message": "Güncelleme düzeltildi (Android 4.4 TLS). Açınca üstte durum yazar."
 }

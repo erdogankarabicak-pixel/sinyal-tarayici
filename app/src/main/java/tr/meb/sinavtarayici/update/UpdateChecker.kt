@@ -1,5 +1,6 @@
 package tr.meb.sinavtarayici.update
 
+import android.app.Activity
 import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
@@ -11,8 +12,6 @@ import android.util.Log
 import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
-import java.net.HttpURLConnection
-import java.net.URL
 
 class UpdateChecker(
     private val context: Context,
@@ -22,25 +21,38 @@ class UpdateChecker(
     private val handler = Handler(Looper.getMainLooper())
 
     fun checkAsync() {
+        handler.post { onStatus("Güncelleme kontrol ediliyor…") }
         Thread {
             try {
-                val json = fetchJson(UPDATE_CHECK_URL) ?: return@Thread
+                val json = fetchVersionJson()
+                if (json == null) {
+                    handler.post {
+                        onStatus("Güncelleme kontrolü başarısız (internet/SSL). Tablette Wi‑Fi açın.")
+                    }
+                    return@Thread
+                }
+
                 val remoteCode = json.optInt("versionCode", 0)
                 val remoteName = json.optString("versionName", "")
                 val apkUrl = json.optString("apkUrl", "")
                 val message = json.optString("message", "Yeni sürüm hazır")
 
                 if (remoteCode <= currentVersionCode || apkUrl.isBlank()) {
+                    handler.post {
+                        onStatus("Sürüm güncel (v$currentVersionCode). Otomatik tarama sürüyor.")
+                    }
                     return@Thread
                 }
 
                 handler.post {
-                    onStatus("Yeni sürüm var: $remoteName — indiriliyor…")
+                    onStatus("Yeni sürüm $remoteName indiriliyor…")
                 }
 
                 val apkFile = downloadApk(apkUrl, remoteName)
                 if (apkFile == null || !apkFile.exists() || apkFile.length() < 10_000) {
-                    handler.post { onStatus("Güncelleme indirilemedi") }
+                    handler.post {
+                        onStatus("APK indirilemedi. İnterneti kontrol edin.")
+                    }
                     return@Thread
                 }
 
@@ -50,26 +62,40 @@ class UpdateChecker(
                 }
             } catch (e: Exception) {
                 Log.w(TAG, "Update check failed", e)
+                handler.post {
+                    onStatus("Güncelleme hatası: ${e.message ?: e.javaClass.simpleName}")
+                }
             }
         }.start()
     }
 
-    private fun fetchJson(url: String): JSONObject? {
-        val connection = (URL(url).openConnection() as HttpURLConnection).apply {
-            connectTimeout = 12_000
-            readTimeout = 12_000
-            requestMethod = "GET"
-            instanceFollowRedirects = true
-        }
-        try {
-            if (connection.responseCode !in 200..299) {
-                return null
+    private fun fetchVersionJson(): JSONObject? {
+        val urls = listOf(
+            UPDATE_CHECK_URL_JSDELIVR,
+            UPDATE_CHECK_URL_GITHUB
+        )
+        for (url in urls) {
+            try {
+                val connection = TlsHelper.openFollowingRedirects(url)
+                try {
+                    val code = connection.responseCode
+                    if (code !in 200..299) {
+                        continue
+                    }
+                    var body = connection.inputStream.bufferedReader().use { it.readText() }
+                    // PowerShell UTF-8 BOM temizliği
+                    if (body.isNotEmpty() && body[0] == '\uFEFF') {
+                        body = body.substring(1)
+                    }
+                    return JSONObject(body)
+                } finally {
+                    connection.disconnect()
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "version fetch fail: $url", e)
             }
-            val body = connection.inputStream.bufferedReader().use { it.readText() }
-            return JSONObject(body)
-        } finally {
-            connection.disconnect()
         }
+        return null
     }
 
     private fun downloadApk(apkUrl: String, versionName: String): File? {
@@ -82,12 +108,7 @@ class UpdateChecker(
             target.delete()
         }
 
-        val connection = (URL(apkUrl).openConnection() as HttpURLConnection).apply {
-            connectTimeout = 20_000
-            readTimeout = 120_000
-            requestMethod = "GET"
-            instanceFollowRedirects = true
-        }
+        val connection = TlsHelper.openFollowingRedirects(apkUrl)
         try {
             if (connection.responseCode !in 200..299) {
                 return null
@@ -105,7 +126,6 @@ class UpdateChecker(
                     output.flush()
                 }
             }
-            // Package installer'ın okuyabilmesi için
             target.setReadable(true, false)
             return target
         } finally {
@@ -114,12 +134,16 @@ class UpdateChecker(
     }
 
     private fun promptAndInstall(apkFile: File, versionName: String, message: String) {
-        AlertDialog.Builder(context)
-            .setTitle("Güncelleme hazır")
-            .setMessage("Sürüm $versionName\n\n$message\n\nKurulum ekranı açılacak. Bir kez Kur’a basın.")
+        val activity = context as? Activity
+        if (activity == null || activity.isFinishing) {
+            installApk(apkFile)
+            return
+        }
+        AlertDialog.Builder(activity)
+            .setTitle("Yeni sürüm hazır")
+            .setMessage("Sürüm $versionName\n\n$message\n\nKurulum ekranı açılacak.\nBir kez KUR’a basın.")
             .setCancelable(false)
             .setPositiveButton("Kur") { _, _ -> installApk(apkFile) }
-            .setNegativeButton("Sonra", null)
             .show()
     }
 
@@ -134,8 +158,10 @@ class UpdateChecker(
     companion object {
         private const val TAG = "UpdateChecker"
 
-        /** Tabletin kontrol ettiği sürüm dosyası (GitHub). */
-        const val UPDATE_CHECK_URL =
+        const val UPDATE_CHECK_URL_GITHUB =
             "https://raw.githubusercontent.com/erdogankarabicak-pixel/sinyal-tarayici/main/updates/version.json"
+
+        const val UPDATE_CHECK_URL_JSDELIVR =
+            "https://cdn.jsdelivr.net/gh/erdogankarabicak-pixel/sinyal-tarayici@main/updates/version.json"
     }
 }

@@ -119,6 +119,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun checkForUpdates() {
         val versionCode = try {
+            @Suppress("DEPRECATION")
             packageManager.getPackageInfo(packageName, 0).versionCode
         } catch (_: PackageManager.NameNotFoundException) {
             0
@@ -127,9 +128,19 @@ class MainActivity : AppCompatActivity() {
             context = this,
             currentVersionCode = versionCode,
             onStatus = { message ->
+                // Güncelleme mesajını bir süre üstte tut; sonra taramaya dön
                 updateStatusLocked = true
                 textStatus.setTextColor(ContextCompat.getColor(this, android.R.color.white))
                 textStatus.text = message
+                if (message.contains("güncel", ignoreCase = true) ||
+                    message.contains("hatası", ignoreCase = true) ||
+                    message.contains("başarısız", ignoreCase = true)
+                ) {
+                    handler.postDelayed({
+                        updateStatusLocked = false
+                        textStatus.text = getString(R.string.status_scanning)
+                    }, 8_000L)
+                }
             }
         ).checkAsync()
     }
